@@ -20,6 +20,7 @@ import { PortalMenu } from './PortalMenu';
 import { ImageAttachmentInput } from './ImageAttachmentInput';
 import { attachmentImageTypes, ImageAttachmentError } from './imageClipboard';
 import { createRequestPdf } from './pdf';
+import { ExcelDownloadButton } from './ExcelDownloadButton';
 import { pdfFileName } from './pdfFileName';
 import { api, jsonOptions } from './api';
 import { RequestsPanel } from './RequestsPanel';
@@ -752,6 +753,10 @@ export default function App() {
 								<button type="button" className="secondary-button" onClick={downloadPdf}>
 									Descargar PDF
 								</button>
+								<ExcelDownloadButton
+									pdfName={readyFile.name}
+									createWorkbook={async () => (await import('./excel')).createRequestWorkbook(form)}
+								/>
 							</div>
 							{!canSharePdf && <p>El menú de compartir archivos no está disponible aquí. Descarga el PDF para adjuntarlo manualmente.</p>}
 						</>

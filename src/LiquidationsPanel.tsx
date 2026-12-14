@@ -5,6 +5,7 @@ import { formatDate, money, toCents, validDecimal } from './request';
 import { pastedImageFiles, readClipboardImages } from './imageClipboard';
 import { prepareReceiptImage, cropReceipt, rotateReceipt } from './receiptImage';
 import { createLiquidationPdf } from './pdf';
+import { ExcelDownloadButton } from './ExcelDownloadButton';
 import { pdfFileName } from './pdfFileName';
 import { LiquidationPages } from './LiquidationPages';
 import {
@@ -441,6 +442,11 @@ function LiquidationEditor({
 					<a className="primary-button" href={pdf.url} download={pdf.name}>
 						Descargar PDF
 					</a>
+					<ExcelDownloadButton
+						key={pdf.url}
+						pdfName={pdf.name}
+						createWorkbook={async () => (await import('./excel')).createLiquidationWorkbook(detail, data)}
+					/>
 				</div>
 			)}
 			{review && (
